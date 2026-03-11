@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamiento de Torneo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #16213e;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #0f3460;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h1, h2 {
+            color: #e94560;
+        }
+
+        p {
+            color: #aeb8c7;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #0f3460;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a1a2e;
+            border: 1px solid #e94560;
+        }
+
+        .btn-success {
+            background-color: #e94560;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #c0354c;
+        }
+
+        .btn-info {
+            background-color: #4834d4;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #6848e6;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #0f3460;
+            background-color: #1a1a2e;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .user-info {
+            text-align: left;
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .user-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #0f3460;
+        }
+
+        th {
+            background-color: #0f3460;
+            color: #e94560;
+        }
+
+        tr:hover {
+            background-color: #1a1a2e;
+        }
+
+        .alert {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background-color: #4cd137;
+            color: #000;
+        }
+
+        .alert-error {
+            background-color: #e94560;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- PANTALLA 1: BIENVENIDA -->
+        <div id="welcome-screen">
+            <h1>Bienvenido al Torneo</h1>
+            <p>¡Prepárate para la batalla!</p>
+            <button class="btn btn-primary" onclick="showLogin()">Checar mi Registro (Iniciar Sesión)</button>
+            <button class="btn btn-success" onclick="showRegister()">Registrarse y Agendar Cita</button>
+            <button class="btn btn-info" onclick="showAdmin()">Ver Registros (Admin)</button>
+        </div>
+
+        <!-- PANTALLA 2: LOGIN -->
+        <div id="login-screen" class="hidden">
+            <h2>Iniciar Sesión</h2>
+            <input type="text" id="login-name" placeholder="Nombre">
+            <input type="email" id="login-email" placeholder="Correo Electrónico">
+            <button class="btn btn-primary" onclick="login()">Entrar</button>
+            <button class="btn btn-success" onclick="goHome()">Volver</button>
+        </div>
+
+        <!-- PANTALLA 3: REGISTRO -->
+        <div id="register-screen" class="hidden">
+            <h2>Registro de Torneo</h2>
+            <input type="text" id="reg-name" placeholder="Nombre Completo">
+            <input type="text" id="reg-gamertag" placeholder="Gamertag">
+            <input type="number" id="reg-age" placeholder="Edad">
+            <input type="email" id="reg-email" placeholder="Correo Electrónico">
+            <button class="btn btn-success" onclick="register()">Registrar y Agendar</button>
+            <button class="btn btn-primary" onclick="goHome()">Cancelar</button>
+        </div>
+
+        <!-- PANTALLA 4: DASHBOARD (Datos del usuario) -->
+        <div id="dashboard-screen" class="hidden">
+            <h2>¡Hola, Jugador!</h2>
+            <p>Tu cita ha sido agendada exitosamente.</p>
+            
+            <div class="user-info">
+                <p><strong>Nombre:</strong> <span id="dash-name"></span></p>
+                <p><strong>Gamertag:</strong> <span id="dash-gt"></span></p>
+                <p><strong>Edad:</strong> <span id="dash-age"></span></p>
+                <p><strong>Correo:</strong> <span id="dash-email"></span></p>
+            </div>
+
+            <h3 style="color: #4cd137; margin-top: 20px;"> Te esperamos el lunes 15 de marzo</h3>
+            <p>¡No faltes y vive esta grande experiencia!</p>
+            
+            <button class="btn btn-primary" onclick="logout()">Cerrar Sesión</button>
+        </div>
+
+        <!-- PANTALLA 5: ADMIN (Ver Registros) -->
+        <div id="admin-screen" class="hidden">
+            <h2>Lista de Participantes</h2>
+            <p>Total de registros: <span id="total-count">0</span></p>
+            
+            <div class="table-container">
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Gamertag</th>
+                            <th>Edad</th>
+                            <th>Correo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn btn-primary" onclick="goHome()">Volver al Inicio</button>
+        </div>
+
+    </div>
+
+    <script>
+        // JAVASCRIPT (Lógica mejorada)
+
+        // Función para ir a la pantalla de inicio
+        function goHome() {
+            hideAll();
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        // Función para ocultar todas las pantallas
+        function hideAll() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.add('hidden');
+        }
+
+        // Mostrar pantalla de Login
+        function showLogin() {
+            hideAll();
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        // Mostrar pantalla de Registro
+        function showRegister() {
+            hideAll();
+            document.getElementById('register-screen').classList.remove('hidden');
+        }
+
+        // Mostrar pantalla de Admin (Ver Registros)
+        function showAdmin() {
+            hideAll();
+            document.getElementById('admin-screen').classList.remove('hidden');
+            loadUsers();
+        }
+
+        // Función segura para guardar en localStorage
+        function saveToStorage(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+                return true;
+            } catch (e) {
+                console.error('Error guardando en localStorage:', e);
+                return false;
+            }
+        }
+
+        // Función segura para leer de localStorage
+        function getFromStorage(key) {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            } catch (e) {
+                console.error('Error leyendo de localStorage:', e);
+                return null;
+            }
+        }
+
+        // LÓGICA DE REGISTRO
+        function register() {
+            const name = document.getElementById('reg-name').value.trim();
+            const gamertag = document.getElementById('reg-gamertag').value.trim();
+            const age = document.getElementById('reg-age').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+
+            if(!name || !gamertag || !age || !email) {
+                alert("Por favor llena todos los campos");
+                return;
+            }
+
+            const user = {
+                name: name,
+                gamertag: gamertag,
+                age: age,
+                email: email,
+                registeredAt: new Date().toISOString()
+            };
+
+            let users = getFromStorage('tournamentUsers') || [];
+            
+            const exists = users.find(u => u.email === email);
+            if(exists) {
+                alert("Este correo ya está registrado. Por favor inicia sesión.");
+                return;
+            }
+
+            users.push(user);
+            if(saveToStorage('tournamentUsers', users)) {
+                alert("¡Registro exitoso!");
+                goHome();
+            } else {
+                alert("Error al guardar los datos. Intenta de nuevo.");
+            }
+        }
+
+        // LÓGICA DE LOGIN
+        function login() {
+            const name = document.getElementById('login-name').value.trim();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+
+            if(!name || !email) {
+                alert("Por favor ingresa nombre y correo");
+                return;
+            }
+
+            let users = getFromStorage('tournamentUsers') || [];
+            const user = users.find(u => u.name === name && u.email === email);
+
+            if(user) {
+                document.getElementById('dash-name').innerText = user.name;
+                document.getElementById('dash-gt').innerText = user.gamertag;
+                document.getElementById('dash-age').innerText = user.age;
+                document.getElementById('dash-email').innerText = user.email;
+
+                hideAll();
+                document.getElementById('dashboard-screen').classList.remove('hidden');
+            } else {
+                alert("Credenciales incorrectas o usuario no encontrado.\n\nVerifica que:\n1. Estés usando el mismo navegador donde te registraste\n2. No estés en modo incógnito\n3. Los datos sean exactamente iguales");
+            }
+        }
+
+        // Cerrar sesión
+        function logout() {
+            goHome();
+            document.getElementById('login-name').value = "";
+            document.getElementById('login-email').value = "";
+        }
+
+        // Cargar usuarios en la tabla
+        function loadUsers() {
+            const users = getFromStorage('tournamentUsers') || [];
+            const tableBody = document.getElementById('users-body');
+            const totalCount = document.getElementById('total-count');
+
+            tableBody.innerHTML = "";
+            totalCount.innerText = users.length;
+
+            if (users.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='4' style='text-align:center'>No hay registros aún</td></tr>";
+                return;
+            }
+
+            users.forEach(user => {
+                const row = `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.gamertag}</td>
+                        <td>${user.age}</td>
+                        <td>${user.email}</td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // Verificar localStorage al cargar la página
+        window.addEventListener('load', function() {
+            console.log('Aplicación cargada');
+            console.log('LocalStorage disponible:', !!localStorage);
+        });
+    </script>
+</body>
+</html>
